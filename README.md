@@ -1,7 +1,7 @@
 # SpendVision
 
 <p align="center">
-  <img src="images/SpendVision_app_logo_ext.png" width="250">
+  <img src="images/SpendVision_app_logo_ext.png" width="500">
 </p>
 ## Overview
 
