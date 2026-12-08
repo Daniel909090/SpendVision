@@ -1,9 +1,8 @@
 # SpendVision
 
-\<p align="center">
-&#x20; \<img src="images/SpendVision_app_logo_ext.png" width="250">
-\</p>
-
+<p align="center">
+  <img src="images/SpendVision_app_logo_ext.png" width="250">
+</p>
 ## Overview
 
 SpendVision is an Android-based personal finance application designed to convert receipt images into structured financial data and transform that data into actionable financial insight.
