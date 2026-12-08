@@ -1,97 +1,286 @@
 # SpendVision
 
-<p align="center">
-  <img src="images/SpendVision_app_logo_ext.png" width="250">
-</p>
+\<p align="center">
+&#x20; \<img src="images/SpendVision_app_logo_ext.png" width="250">
+\</p>
 
 ## Overview
 
-SpendVision is an AI-powered personal finance assistant that transforms receipt images into actionable financial intelligence.
+SpendVision is an Android-based personal finance application designed to convert receipt images into structured financial data and transform that data into actionable financial insight.
 
-Users can scan or upload receipts directly through the Android application. OCR technology extracts store names, dates, products, quantities, and prices from receipts, converting unstructured receipt data into a structured financial database.
+The platform combines OCR processing, data parsing, local persistence, automated categorisation, analytics, JSON-based data exchange, and external AI workflow integration.
 
-Products are automatically categorised into spending groups such as groceries, transport, utilities, clothing, entertainment, and household expenses. Food purchases are further analysed into detailed subcategories including fruit, vegetables, snacks, drinks, and unhealthy foods.
+It is designed to reduce manual financial tracking and provide users with a more structured view of their spending behaviour, recurring commitments, and long-term financial obligations.
 
-The application also allows users to track long-term financial commitments such as mortgages, subscriptions, loans, and vehicle finance agreements, including repayment timelines, outstanding balances, and projected completion dates.
+---
+
+## Business Purpose
+
+SpendVision addresses a common problem in personal and small-business financial management: financial data is often fragmented, manually entered, and difficult to analyse consistently.
+
+The application enables users to scan or upload receipts and automatically extract key information such as:
+
+- merchant name
+- transaction date
+- product details
+- quantities
+- prices
+- total transaction value
+
+The resulting data is structured, stored, categorised, and made available for further analysis.
+
+SpendVision also supports the tracking of longer-term commitments including:
+
+- mortgages
+- subscriptions
+- loans
+- vehicle finance agreements
+
+This provides a single workflow for both day-to-day spending and ongoing financial commitments.
+
+---
+## Current Implementation Status
+
+SpendVision is currently being used as a **pilot implementation within a business environment**.
+
+The pilot is being used to evaluate the solution under practical operating conditions, including:
+
+- receipt capture accuracy
+- OCR reliability
+- parsing quality
+- categorisation consistency
+- financial data storage
+- reporting usefulness
+- workflow integration
+- overall operational value
+
+The pilot provides an opportunity to validate the complete end-to-end workflow in a real business context before wider adoption.
+
+
+---
+
+## Core Workflow
+
+```text
+Receipt Image
+        ↓
+Google ML Kit OCR
+        ↓
+ReceiptParserService
+        ↓
+Data Validation & Categorisation
+        ↓
+SQLite Database
+        ↓
+Analytics / JSON Export
+        ↓
+OpenClaw Financial Advisor
+        ↓
+Financial Insights & Recommendations
+```
+
+The architecture separates data capture, parsing, persistence, analytics, and external intelligence into distinct processing stages.
+
+---
+
+## Key Capabilities
+
+- Android receipt scanning
+- OCR-based text extraction
+- Structured receipt parsing
+- Automatic product categorisation
+- Food sub-category analysis
+- Local SQLite persistence
+- Historical spending analysis
+- Long-term commitment tracking
+- Historical price monitoring
+- JSON export
+- External workflow integration
+- AI-assisted financial analysis
+- Automated reporting and recommendations
+
+---
+
+## Data Processing
+
+SpendVision uses Google ML Kit OCR to extract text from receipt images.
+
+The `ReceiptParserService` processes the OCR output and converts unstructured receipt text into structured application data.
+
+Typical extracted fields include:
+
+- merchant
+- date
+- product name
+- quantity
+- unit price
+- total price
+
+The processed data is then categorised and stored in the local database for later analysis.
+
+---
+
+## Categorisation
+
+Transactions and products are grouped into spending categories such as:
+
+- groceries
+- transport
+- utilities
+- clothing
+- entertainment
+- household expenses
+
+Food-related purchases can also be classified into more detailed groups, including:
+
+- fruit
+- vegetables
+- snacks
+- drinks
+- other food categories
+
+This allows the application to produce more detailed spending analysis and category-based reporting.
+
+---
+
+## Data Persistence
+
+SpendVision uses SQLite for local structured data storage.
+
+The database supports:
+
+- receipt history
+- product records
+- category data
+- transaction values
+- price history
+- financial commitments
+- analytics data
+
+This design allows the application to analyse spending patterns across time rather than treating each receipt as an isolated transaction.
+
+---
+
+## Financial Commitment Tracking
+
+The application also supports longer-term financial obligations.
+
+Users can track:
+
+- original commitment value
+- outstanding balance
+- repayment schedule
+- recurring payment amount
+- expected completion date
+
+This extends SpendVision beyond receipt management into broader financial planning and monitoring.
+
+---
 
 ## OpenClaw Integration
 
-What makes SpendVision different is the integration of OpenClaw. Rather than simply storing spending data, OpenClaw acts as an intelligent financial agent that analyses user spending behaviour, identifies recurring patterns, detects unusual expenses, and generates personalised financial insights.
+SpendVision integrates with an OpenClaw Financial Advisor workflow.
 
-SpendVision exports structured receipt data to an OpenClaw Financial Advisor workflow. OpenClaw analyses the user's spending, identifies high-risk categories, detects unusual expenses, and generates practical budgeting recommendations.
+Structured financial data is exported from the Android application in JSON format and passed to the external workflow for further analysis.
 
-Using OpenClaw workflows, SpendVision can:
+The workflow can evaluate:
 
-* Analyse spending habits across categories and time periods
-* Identify opportunities to reduce unnecessary spending
-* Detect significant price increases for frequently purchased products
-* Monitor recurring subscriptions and financial commitments
-* Generate personalised budgeting recommendations
-* Create financial summaries and reports automatically
-* Alert users to unusual or unexpected spending patterns
+- category spending
+- recurring expenses
+- high-cost areas
+- unusual transactions
+- historical price changes
+- financial commitments
+- opportunities for cost reduction
 
-## OpenClaw Financial Advisor Workflow
+---
 
-SpendVision integrates with an OpenClaw Financial Advisor agent powered by GPT-5.5. Structured spending data is exported from the Android application as JSON and analysed by OpenClaw to generate detailed financial reports.
 
-### Workflow
 
-Receipt Image
-↓
-Google ML Kit OCR
-↓
-ReceiptParserService
-↓
-SQLite Database
-↓
-JSON Export
-↓
-OpenClaw Financial Advisor Agent
-↓
-GPT-5.5 Analysis
-↓
-Financial Insights & Recommendations
+## Software Engineering Areas Demonstrated
 
-### Example OpenClaw Analysis
+SpendVision demonstrates practical software engineering across:
 
-<p align="center">
-  <img src="images/openclaw_rec.png" width="900">
-</p>
+- Android application development
+- OCR integration
+- service-layer design
+- structured data extraction
+- relational data modelling
+- SQLite persistence
+- JSON serialisation
+- external workflow integration
+- application state management
+- analytics pipelines
+- modular architecture
+- multi-stage data processing
+- exception and data-flow handling
 
-The OpenClaw Financial Advisor generates:
+---
 
-* Total spending summaries
-* Category breakdowns and spending percentages
-* Highest spending categories
-* Spending risk identification
-* Cost-saving opportunities
-* Personalised budgeting recommendations
-* Executive summaries and financial conclusions
+## Architecture
 
-This workflow transforms SpendVision from a receipt-tracking application into an intelligent financial assistant capable of delivering AI-generated financial insights based on real spending behaviour.
+```text
+Android UI
+   |
+   +-- Receipt Capture
+   |
+   +-- OCR Layer
+   |
+   +-- Receipt Parsing Service
+   |
+   +-- Categorisation Logic
+   |
+   +-- SQLite Persistence
+   |
+   +-- Analytics Layer
+   |
+   +-- JSON Export
+   |
+   +-- OpenClaw Integration
+```
 
-## Features
+The architecture separates user interaction, data acquisition, processing, persistence, analytics, and external integration.
 
-* Receipt scanning using OCR
-* Automatic product extraction
-* Smart spending categorisation
-* Food sub-category analysis
-* Long-term commitment tracking
-* Historical price monitoring
-* Spending dashboards and analytics
-* AI-powered financial insights through OpenClaw
+This improves maintainability and makes each stage easier to test, debug, and extend independently.
 
-## Data & Analytics
+---
 
-All financial data is stored in a local database and presented through dashboards showing:
+## Engineering Challenges
 
-* Spending trends
-* Category breakdowns
-* Commitment tracking
-* Historical price changes
-* Budget recommendations
-* Financial summaries
+The project addresses several practical engineering challenges, including:
+
+- converting inconsistent OCR output into reliable structured data
+- handling varied receipt formats
+- validating extracted values
+- mapping products into meaningful categories
+- maintaining historical transaction data
+- tracking recurring and long-term commitments
+- exchanging structured data between systems
+- keeping analytics aligned with persisted data
+- coordinating multiple processing stages within the application
+
+---
+
+## Business Value
+
+SpendVision is intended to improve financial visibility by reducing manual data entry and converting raw transaction data into structured information that can be reviewed and analysed.
+
+The system supports:
+
+- faster expense capture
+- improved spending visibility
+- easier identification of recurring costs
+- better monitoring of long-term commitments
+- automated financial summaries
+- more informed budgeting decisions
+
+---
+
 
 ## Goal
 
-The goal of SpendVision is not only to record expenses but to provide users with an intelligent financial assistant that helps them make better financial decisions through automation and AI-driven analysis.
+The goal of SpendVision is to provide a structured and automated financial-data workflow that transforms everyday transaction information into useful financial intelligence.
+
+The project combines receipt capture, OCR, data validation, categorisation, persistence, analytics, and automated reporting within a single application architecture.
+
+Its current pilot implementation is intended to demonstrate the practical value of the system and assess its suitability for broader operational use.
